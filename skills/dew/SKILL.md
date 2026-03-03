@@ -9,12 +9,12 @@ description: dew workflow orchestrator. Manages the six-stage development proces
 
 | Stage | Plugin | Skill | Artifact |
 |-------|--------|-------|----------|
-| **Discover** | dew | `/dew-discover` | `docs/dew/01-discover.md` |
-| **Design** | dew | `/dew-design` | `docs/dew/02-design.md` |
-| **Demonstrate** | dew | `/dew-demonstrate` | `design-verification/DESIGN_VERIFICATION.md` |
+| **Discover** | dew | `/dew-discover` | `.dew/docs/01-discover.md` |
+| **Design** | dew | `/dew-design` | `.dew/docs/02-design.md` |
+| **Demonstrate** | dew | `/dew-demonstrate` | `.dew/design-verification/DESIGN_VERIFICATION.md` |
 | **Develop** | dew | `/dew-develop` | production code in repo |
 | **Document** | dew | `/dew-document` | `docs/` Hugo site |
-| **Debrief** | dew | `/dew-debrief` | `docs/dew/06-debrief.md` |
+| **Debrief** | dew | `/dew-debrief` | `.dew/docs/06-debrief.md` |
 
 **Commands:**
 - `/dew` — continue from the current active stage
@@ -61,7 +61,7 @@ Arguments provided: `$ARGUMENTS`
    - "What are we building? Give it a short slug-friendly name (e.g., `retina-pipeline`, `auth-system`)."
    - "Is this a **new project**, a **major new feature** in an existing codebase, or a **revisit/fix** of something in progress?"
 
-2. Run `mkdir -p docs/dew` to create the artifact directory.
+2. Run `mkdir -p .dew/docs` to create the artifact directory.
 
 3. Write `.dew/state.md` using the State File Format at the bottom of this file.
 
@@ -78,11 +78,11 @@ Read the `Active Stage` from the save state. Load context for the stage (read an
 
 **Context loading per stage:**
 
-- **discover**: No prior artifacts. If revisit, read `docs/dew/01-discover.md` and summarize what changed.
-- **design**: Read `docs/dew/01-discover.md` and present its contents to establish context before invoking the skill.
-- **demonstrate**: Read `docs/dew/02-design.md` and present its contents before invoking the skill.
-- **develop**: Read `docs/dew/02-design.md` and `design-verification/DESIGN_VERIFICATION.md` and present both before invoking the skill.
-- **document**: Read `docs/dew/01-discover.md`, `docs/dew/02-design.md`, and `design-verification/DESIGN_VERIFICATION.md` and present all three before invoking the skill.
+- **discover**: No prior artifacts. If revisit, read `.dew/docs/01-discover.md` and summarize what changed.
+- **design**: Read `.dew/docs/01-discover.md` and present its contents to establish context before invoking the skill.
+- **demonstrate**: Read `.dew/docs/02-design.md` and present its contents before invoking the skill.
+- **develop**: Read `.dew/docs/02-design.md` and `.dew/design-verification/DESIGN_VERIFICATION.md` and present both before invoking the skill.
+- **document**: Read `.dew/docs/01-discover.md`, `.dew/docs/02-design.md`, and `.dew/design-verification/DESIGN_VERIFICATION.md` and present all three before invoking the skill.
 - **debrief**: Read `.dew/state.md` (full contents including backtrack log) and present it before invoking the skill.
 
 **After loading context**, briefly tell the user:
@@ -107,12 +107,12 @@ Then invoke the stage skill via the Skill tool:
 When the user invokes `/dew done`:
 
 1. **Write the stage artifact** by synthesizing the conversation:
-   - discover → write `docs/dew/01-discover.md`
-   - design → write `docs/dew/02-design.md`
-   - demonstrate → finalize `design-verification/DESIGN_VERIFICATION.md` (test programs were written during the stage)
+   - discover → write `.dew/docs/01-discover.md`
+   - design → write `.dew/docs/02-design.md`
+   - demonstrate → finalize `.dew/design-verification/DESIGN_VERIFICATION.md` (test programs were written during the stage)
    - develop → no additional artifact; code is already in the repo
    - document → finalize the Hugo site files
-   - debrief → write `docs/dew/06-debrief.md`
+   - debrief → write `.dew/docs/06-debrief.md`
 
 2. **Update `.dew/state.md`**:
    - Mark the completed stage with today's date
@@ -120,7 +120,7 @@ When the user invokes `/dew done`:
    - Mark the artifact as complete in the Artifacts table
 
 3. **Git commit** (if in a git repo):
-   - Stage `.dew/state.md` and any new/changed files in `docs/dew/` or `design-verification/`
+   - Stage `.dew/state.md` and any new/changed files in `.dew/docs/` or `.dew/design-verification/`
    - Message: `dew(<stage>): complete <stage-name> for <project-name>`
    - Example: `dew(discover): complete discovery for retina-pipeline`
    - Do **not** push unless explicitly asked
@@ -167,9 +167,9 @@ dew: <project-name> (<type>)
 
 Backtracks:  0
 Artifacts:
-  docs/dew/01-discover.md               ✓
-  docs/dew/02-design.md                 ✓
-  design-verification/DESIGN_VERIFICATION.md   in progress
+  .dew/docs/01-discover.md               ✓
+  .dew/docs/02-design.md                 ✓
+  .dew/design-verification/DESIGN_VERIFICATION.md   in progress
 ```
 
 Then stop — do not invoke any stage skill.
@@ -196,12 +196,12 @@ Then stop — do not invoke any stage skill.
 ## Artifacts
 | Artifact | Path | Status |
 |----------|------|--------|
-| Discover | docs/dew/01-discover.md | pending |
-| Design (IDD) | docs/dew/02-design.md | pending |
-| Demonstrate | design-verification/DESIGN_VERIFICATION.md | pending |
+| Discover | .dew/docs/01-discover.md | pending |
+| Design (IDD) | .dew/docs/02-design.md | pending |
+| Demonstrate | .dew/design-verification/DESIGN_VERIFICATION.md | pending |
 | Develop | (codebase) | pending |
 | Document | docs/ | pending |
-| Debrief | docs/dew/06-debrief.md | pending |
+| Debrief | .dew/docs/06-debrief.md | pending |
 
 ## Stage Log
 | Stage | Started | Completed | Visits | Notes |

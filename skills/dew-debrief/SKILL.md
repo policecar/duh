@@ -27,7 +27,7 @@ Assess what worked and what didn't across these stages, understand *why*, and tr
 
 Begin by orienting yourself to the completed cycle:
 - Ask the user to briefly describe the project that was built
-- Establish what artifacts exist from each stage (`docs/dew/`, `design-verification/`, codebase, documentation)
+- Establish what artifacts exist from each stage (`.dew/docs/`, `.dew/design-verification/`, codebase, documentation)
 - Ask the user to point to the dew state file (`.dew/state.md`) and read it
 - Note any backtracks recorded in the state file — these are high-signal indicators of where the process broke down
 - Read the skill `.md` files for any stages the user wants to focus on
@@ -115,7 +115,7 @@ Minor issues: update the existing file with a lessons learned section. Do not cr
 
 ### Phase 7: Cycle Summary Document
 
-Create a summary file at `docs/dew/06-debrief.md` containing:
+Create a summary file at `.dew/docs/06-debrief.md` containing:
 
 ```markdown
 # dew Cycle Debrief: [Project Name]
