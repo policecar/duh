@@ -133,7 +133,7 @@ README.md
 
 ## State File
 
-The workflow maintains `.claude/dew-state.md` in your project repository, tracking:
+The workflow maintains `.dew/state.md` in your project repository, tracking:
 - Current active stage and status
 - Artifact completion status
 - Stage log with visit counts and dates

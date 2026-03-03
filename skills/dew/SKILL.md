@@ -30,7 +30,7 @@ description: dew workflow orchestrator. Manages the six-stage development proces
 
 ## Current Save State
 
-!`cat .claude/dew-state.md 2>/dev/null || echo "DEW_STATUS: none — no active project found"`
+!`cat .dew/state.md 2>/dev/null || echo "DEW_STATUS: none — no active project found"`
 
 ## Current Repository Status
 
@@ -63,7 +63,7 @@ Arguments provided: `$ARGUMENTS`
 
 2. Run `mkdir -p docs/dew` to create the artifact directory.
 
-3. Write `.claude/dew-state.md` using the State File Format at the bottom of this file.
+3. Write `.dew/state.md` using the State File Format at the bottom of this file.
 
 4. If in a git repo, commit the state file:
    - Message: `dew(init): begin dew for <project-name>`
@@ -83,7 +83,7 @@ Read the `Active Stage` from the save state. Load context for the stage (read an
 - **demonstrate**: Read `docs/dew/02-design.md` and present its contents before invoking the skill.
 - **develop**: Read `docs/dew/02-design.md` and `design-verification/DESIGN_VERIFICATION.md` and present both before invoking the skill.
 - **document**: Read `docs/dew/01-discover.md`, `docs/dew/02-design.md`, and `design-verification/DESIGN_VERIFICATION.md` and present all three before invoking the skill.
-- **debrief**: Read `.claude/dew-state.md` (full contents including backtrack log) and present it before invoking the skill.
+- **debrief**: Read `.dew/state.md` (full contents including backtrack log) and present it before invoking the skill.
 
 **After loading context**, briefly tell the user:
 - Which stage we are entering
@@ -114,13 +114,13 @@ When the user invokes `/dew done`:
    - document → finalize the Hugo site files
    - debrief → write `docs/dew/06-debrief.md`
 
-2. **Update `.claude/dew-state.md`**:
+2. **Update `.dew/state.md`**:
    - Mark the completed stage with today's date
    - Advance `Active Stage` to the next stage (or `complete` if debrief is done)
    - Mark the artifact as complete in the Artifacts table
 
 3. **Git commit** (if in a git repo):
-   - Stage `.claude/dew-state.md` and any new/changed files in `docs/dew/` or `design-verification/`
+   - Stage `.dew/state.md` and any new/changed files in `docs/dew/` or `design-verification/`
    - Message: `dew(<stage>): complete <stage-name> for <project-name>`
    - Example: `dew(discover): complete discovery for retina-pipeline`
    - Do **not** push unless explicitly asked
@@ -139,7 +139,7 @@ When the user invokes `/dew back <stage>`:
 
 1. Ask for the reason if not provided: "What did you find that requires going back to [stage]?"
 
-2. Update `.claude/dew-state.md`:
+2. Update `.dew/state.md`:
    - Add an entry to the Backtrack Log
    - Set `Active Stage` to the target stage
    - Mark all intermediate stages as `needs-revisit`
@@ -178,7 +178,7 @@ Then stop — do not invoke any stage skill.
 
 ## State File Format
 
-`.claude/dew-state.md`:
+`.dew/state.md`:
 
 ```markdown
 # dew Save State
