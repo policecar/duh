@@ -131,15 +131,23 @@ README.md
 
 ---
 
-## State File
+## State and Artifacts
 
-The workflow maintains `.dew/state.md` in your project repository, tracking:
-- Current active stage and status
-- Artifact completion status
-- Stage log with visit counts and dates
-- Backtrack log with reasons
+The workflow maintains all its data under `.dew/` in your project repository:
 
-This file is committed to git at each stage transition, giving you a full audit trail of the development cycle.
+```
+.dew/
+  state.md                — current cycle state (stage, artifacts, backtracks)
+  docs/                   — stage artifacts (discover, design, debrief documents)
+  design-verification/    — demonstrate stage test programs and report
+  archive/                — completed cycles, one subdirectory per project name
+    retina-pipeline/
+      state.md
+      docs/
+      design-verification/
+```
+
+The state file is committed to git at each stage transition. When a cycle completes (debrief done) or a new cycle starts, the current artifacts are moved to `.dew/archive/<project-name>/`, preserving the full history.
 
 ---
 

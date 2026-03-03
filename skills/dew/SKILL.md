@@ -57,18 +57,28 @@ Arguments provided: `$ARGUMENTS`
 
 ### Step 2 — Initialize (new project only)
 
-1. Ask the user:
+1. **Archive previous cycle** (if one exists):
+   - Check whether `.dew/docs/` or `.dew/design-verification/` contain any files.
+   - If they do, read `.dew/state.md` to get the previous project name.
+   - Run `mkdir -p .dew/archive/<previous-project-name>`.
+   - Move the artifacts into the archive:
+     - `mv .dew/docs .dew/archive/<previous-project-name>/docs`
+     - `mv .dew/design-verification .dew/archive/<previous-project-name>/design-verification` (if it exists)
+     - `mv .dew/state.md .dew/archive/<previous-project-name>/state.md`
+   - If in a git repo, commit: `dew(archive): archive <previous-project-name>`
+
+2. Ask the user:
    - "What are we building? Give it a short slug-friendly name (e.g., `retina-pipeline`, `auth-system`)."
    - "Is this a **new project**, a **major new feature** in an existing codebase, or a **revisit/fix** of something in progress?"
 
-2. Run `mkdir -p .dew/docs` to create the artifact directory.
+3. Run `mkdir -p .dew/docs` to create the artifact directory.
 
-3. Write `.dew/state.md` using the State File Format at the bottom of this file.
+4. Write `.dew/state.md` using the State File Format at the bottom of this file.
 
-4. If in a git repo, commit the state file:
+5. If in a git repo, commit the state file:
    - Message: `dew(init): begin dew for <project-name>`
 
-5. Set active stage to `discover` and enter the stage (Step 3).
+6. Set active stage to `discover` and enter the stage (Step 3).
 
 ---
 
@@ -125,7 +135,18 @@ When the user invokes `/dew done`:
    - Example: `dew(discover): complete discovery for retina-pipeline`
    - Do **not** push unless explicitly asked
 
-4. **Show a summary** and prompt for context reset:
+4. **If the completed stage is debrief** (cycle is now complete), archive the cycle:
+   - Read `.dew/state.md` to get the project name.
+   - Run `mkdir -p .dew/archive/<project-name>`.
+   - Move the artifacts into the archive:
+     - `mv .dew/docs .dew/archive/<project-name>/docs`
+     - `mv .dew/design-verification .dew/archive/<project-name>/design-verification` (if it exists)
+     - `mv .dew/state.md .dew/archive/<project-name>/state.md`
+   - Commit: `dew(archive): archive <project-name>`
+   - Tell the user: **"Cycle archived to `.dew/archive/<project-name>/`. Run `/dew new` to start a new cycle."**
+   - Stop — do not prompt for `/clear` or next stage.
+
+5. **Show a summary** and prompt for context reset (all stages except debrief):
    - What artifact was written
    - What stage is next and what it will focus on
    - Flag anything from the conversation that might warrant backtracking before proceeding
@@ -170,7 +191,13 @@ Artifacts:
   .dew/docs/01-discover.md               ✓
   .dew/docs/02-design.md                 ✓
   .dew/design-verification/DESIGN_VERIFICATION.md   in progress
+
+Archived cycles:
+  .dew/archive/retina-pipeline/
+  .dew/archive/auth-system/
 ```
+
+If `.dew/archive/` exists, list its subdirectories under "Archived cycles". If no archive exists, omit that section.
 
 Then stop — do not invoke any stage skill.
 
