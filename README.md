@@ -1,4 +1,6 @@
-# dew — a deliberate engineering workflow for Claude Code
+# dew
+
+A deliberate engineering workflow for Claude Code.
 
 - Inspired by [Get Shit Done](https://github.com/gsd-build/get-shit-done/)
 - Derived from [6D-plugin](https://github.com/jkerdels/6D-plugin) by jkerdels
