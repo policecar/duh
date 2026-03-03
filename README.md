@@ -1,4 +1,4 @@
-# dew — Disciplined Engineering Workflow for Claude Code
+# dew — a deliberate engineering workflow for Claude Code
 
 **dew** is a Claude Code plugin implementing a rigorous, six-stage software development process. Each stage is an interactive conversation with a specialized AI assistant, producing a concrete artifact that feeds the next stage. The workflow enforces engineering discipline: explicit assumptions, measurable goals, empirical validation before implementation, and structured retrospectives.
 
