@@ -1,5 +1,8 @@
 # dew — a deliberate engineering workflow for Claude Code
 
+- Inspired by [Get Shit Done](https://github.com/gsd-build/get-shit-done/)
+- Derived from [6D-plugin](https://github.com/jkerdels/6D-plugin) by jkerdels
+
 **dew** is a Claude Code plugin implementing a rigorous, six-stage software development process. Each stage is an interactive conversation with a specialized AI assistant, producing a concrete artifact that feeds the next stage. The workflow enforces engineering discipline: explicit assumptions, measurable goals, empirical validation before implementation, and structured retrospectives.
 
 ```
@@ -163,13 +166,6 @@ The workflow maintains all its data under `.dew/` in your project repository:
 ```
 
 The state file is committed to git at each stage transition. When a cycle completes (debrief done) or a new cycle starts, the current artifacts are moved to `.dew/archive/<project-name>/`, preserving the full history.
-
----
-
-## Attribution
-
-- Inspired by [Get Shit Done](https://github.com/gsd-build/get-shit-done/)
-- Derived from [6D-plugin](https://github.com/jkerdels/6D-plugin) by jkerdels
 
 ---
 
