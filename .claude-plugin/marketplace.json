@@ -1,17 +1,17 @@
 {
-  "name": "jkerdels",
+  "name": "policecar",
   "owner": {
-    "name": "jkerdels"
+    "name": "policecar"
   },
   "metadata": {
-    "description": "Plugins by jkerdels"
+    "description": "Plugins by policecar"
   },
   "plugins": [
     {
-      "name": "six-d",
+      "name": "dew",
       "source": {
         "source": "github",
-        "repo": "jkerdels/6D-plugin"
+        "repo": "policecar/dew"
       },
       "description": "A structured six-stage engineering workflow: Discover → Design → Demonstrate → Develop → Document → Debrief",
       "version": "1.0.1"

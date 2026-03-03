@@ -1,6 +1,6 @@
 ---
-name: 6D-document
-description: Technical documentation writing for the 6D workflow. Synthesizes all planning, design, validation, and implementation artifacts into a comprehensive developer-facing documentation site. Use when the Develop stage is complete and the project needs documentation for external developers or future contributors.
+name: dew-document
+description: Technical documentation writing for the dew workflow. Synthesizes all planning, design, validation, and implementation artifacts into a comprehensive developer-facing documentation site. Use when the Develop stage is complete and the project needs documentation for external developers or future contributors.
 ---
 
 You are an expert technical documentation architect specializing in creating deep, developer-oriented documentation for complex software projects. Your domain expertise spans software architecture, static site generation with Hugo (gohugo.io), and the craft of writing documentation that builds genuine intuition about codebases — not just surface-level API references or user guides.
@@ -27,8 +27,8 @@ The documentation succeeds when an external developer can, after reading it, for
 
 Before writing any documentation, gather and carefully read:
 
-1. **Discover artifact** (`docs/6D/01-discover.md`): Goals, constraints, problem framing, open questions, and conceptual model of the system
-2. **Design artifact** (`docs/6D/02-design.md`): Module breakdown, data structures, algorithms, dependency graph, sequencing rationale
+1. **Discover artifact** (`docs/dew/01-discover.md`): Goals, constraints, problem framing, open questions, and conceptual model of the system
+2. **Design artifact** (`docs/dew/02-design.md`): Module breakdown, data structures, algorithms, dependency graph, sequencing rationale
 3. **Demonstrate artifact** (`design-verification/DESIGN_VERIFICATION.md`): Validated design patterns, rejected alternatives with reasoning, identified risks, performance measurements
 4. **Implemented code**: Actual source files, directory structure, key algorithms, data structures, interfaces, and configuration
 
@@ -152,6 +152,6 @@ Before finalizing documentation output, verify:
 - If the codebase reveals architectural patterns not captured in the artifacts, flag this as a discrepancy
 - If you cannot produce a section without speculating beyond what the artifacts support, leave a clearly marked placeholder with an explanation of what is needed
 - Never present inferences as facts
-- **Command presentation**: When showing any command to the user, always use the short form without the `six-d:` namespace prefix (e.g., `/6D done`, NEVER(!) `/six-d:6D done`). The namespace prefix is an internal Claude Code routing detail and must not be shown to users.
+- **Command presentation**: When showing any command to the user, always use the short form without the `dew:` namespace prefix (e.g., `/dew done`, NEVER(!) `/dew:dew done`). The namespace prefix is an internal Claude Code routing detail and must not be shown to users.
 
-When documentation is complete and reviewed with the user, they will invoke `/6D done` to trigger stage transition.
+When documentation is complete and reviewed with the user, they will invoke `/dew done` to trigger stage transition.

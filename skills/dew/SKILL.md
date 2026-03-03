@@ -1,36 +1,36 @@
 ---
-name: 6D
-description: 6D workflow orchestrator. Manages the six-stage development process (Discover → Design → Demonstrate → Develop → Document → Debrief), tracking state, loading artifact context, invoking stage skills, and maintaining git history at stage boundaries.
+name: dew
+description: dew workflow orchestrator. Manages the six-stage development process (Discover → Design → Demonstrate → Develop → Document → Debrief), tracking state, loading artifact context, invoking stage skills, and maintaining git history at stage boundaries.
 ---
 
-# 6D Workflow Orchestrator
+# dew Workflow Orchestrator
 
-**6D** is a structured engineering process for building software with rigor and measurability. Every stage is an interactive conversation — this orchestrator loads context and hands off to the appropriate stage skill, which runs directly in the current session.
+**dew** is a structured engineering process for building software with rigor and measurability. Every stage is an interactive conversation — this orchestrator loads context and hands off to the appropriate stage skill, which runs directly in the current session.
 
 | Stage | Plugin | Skill | Artifact |
 |-------|--------|-------|----------|
-| **Discover** | six-d | `/6D-discover` | `docs/6D/01-discover.md` | 
-| **Design** | six-d | `/6D-design` | `docs/6D/02-design.md` |
-| **Demonstrate** | six-d | `/6D-demonstrate` | `design-verification/DESIGN_VERIFICATION.md` |
-| **Develop** | six-d | `/6D-develop` | production code in repo |
-| **Document** | six-d | `/6D-document` | `docs/` Hugo site |
-| **Debrief** | six-d | `/6D-debrief` | `docs/6D/06-debrief.md` |
+| **Discover** | dew | `/dew-discover` | `docs/dew/01-discover.md` |
+| **Design** | dew | `/dew-design` | `docs/dew/02-design.md` |
+| **Demonstrate** | dew | `/dew-demonstrate` | `design-verification/DESIGN_VERIFICATION.md` |
+| **Develop** | dew | `/dew-develop` | production code in repo |
+| **Document** | dew | `/dew-document` | `docs/` Hugo site |
+| **Debrief** | dew | `/dew-debrief` | `docs/dew/06-debrief.md` |
 
 **Commands:**
-- `/6D` — continue from the current active stage
-- `/6D new` — start a new 6D project
-- `/6D done` — complete the current stage: write artifact, update state, commit, then prompt for `/clear`
-- `/6D status` — show current state without entering a stage
-- `/6D back <stage>` — backtrack to an earlier stage
-- `/6D-<stage-name>` — jump to a named stage (6D-discover / 6D-design / 6D-demonstrate / 6D-develop / 6D-document / 6D-debrief)
+- `/dew` — continue from the current active stage
+- `/dew new` — start a new dew project
+- `/dew done` — complete the current stage: write artifact, update state, commit, then prompt for `/clear`
+- `/dew status` — show current state without entering a stage
+- `/dew back <stage>` — backtrack to an earlier stage
+- `/dew-<stage-name>` — jump to a named stage (dew-discover / dew-design / dew-demonstrate / dew-develop / dew-document / dew-debrief)
 
-**Command presentation**: When showing any command to the user, always use the short form without the `six-d:` namespace prefix (e.g., `/6D done`, NEVER(!) `/six-d:6D done`). The namespace prefix is an internal Claude Code routing detail and must not be shown to users.
+**Command presentation**: When showing any command to the user, always use the short form without the `dew:` namespace prefix (e.g., `/dew done`, NEVER(!) `/dew:dew done`). The namespace prefix is an internal Claude Code routing detail and must not be shown to users.
 
 ---
 
 ## Current Save State
 
-!`cat .claude/6D-state.md 2>/dev/null || echo "6D_STATUS: none — no active project found"`
+!`cat .claude/dew-state.md 2>/dev/null || echo "DEW_STATUS: none — no active project found"`
 
 ## Current Repository Status
 
@@ -61,12 +61,12 @@ Arguments provided: `$ARGUMENTS`
    - "What are we building? Give it a short slug-friendly name (e.g., `retina-pipeline`, `auth-system`)."
    - "Is this a **new project**, a **major new feature** in an existing codebase, or a **revisit/fix** of something in progress?"
 
-2. Run `mkdir -p docs/6D` to create the artifact directory.
+2. Run `mkdir -p docs/dew` to create the artifact directory.
 
-3. Write `.claude/6D-state.md` using the State File Format at the bottom of this file.
+3. Write `.claude/dew-state.md` using the State File Format at the bottom of this file.
 
 4. If in a git repo, commit the state file:
-   - Message: `6D(init): begin 6D for <project-name>`
+   - Message: `dew(init): begin dew for <project-name>`
 
 5. Set active stage to `discover` and enter the stage (Step 3).
 
@@ -78,12 +78,12 @@ Read the `Active Stage` from the save state. Load context for the stage (read an
 
 **Context loading per stage:**
 
-- **discover**: No prior artifacts. If revisit, read `docs/6D/01-discover.md` and summarize what changed.
-- **design**: Read `docs/6D/01-discover.md` and present its contents to establish context before invoking the skill.
-- **demonstrate**: Read `docs/6D/02-design.md` and present its contents before invoking the skill.
-- **develop**: Read `docs/6D/02-design.md` and `design-verification/DESIGN_VERIFICATION.md` and present both before invoking the skill.
-- **document**: Read `docs/6D/01-discover.md`, `docs/6D/02-design.md`, and `design-verification/DESIGN_VERIFICATION.md` and present all three before invoking the skill.
-- **debrief**: Read `.claude/6D-state.md` (full contents including backtrack log) and present it before invoking the skill.
+- **discover**: No prior artifacts. If revisit, read `docs/dew/01-discover.md` and summarize what changed.
+- **design**: Read `docs/dew/01-discover.md` and present its contents to establish context before invoking the skill.
+- **demonstrate**: Read `docs/dew/02-design.md` and present its contents before invoking the skill.
+- **develop**: Read `docs/dew/02-design.md` and `design-verification/DESIGN_VERIFICATION.md` and present both before invoking the skill.
+- **document**: Read `docs/dew/01-discover.md`, `docs/dew/02-design.md`, and `design-verification/DESIGN_VERIFICATION.md` and present all three before invoking the skill.
+- **debrief**: Read `.claude/dew-state.md` (full contents including backtrack log) and present it before invoking the skill.
 
 **After loading context**, briefly tell the user:
 - Which stage we are entering
@@ -91,61 +91,61 @@ Read the `Active Stage` from the save state. Load context for the stage (read an
 - That you are now invoking the stage skill
 
 Then invoke the stage skill via the Skill tool:
-- discover → `Skill("six-d:6D-discover")`
-- design → `Skill("six-d:6D-design")`
-- demonstrate → `Skill("six-d:6D-demonstrate")`
-- develop → `Skill("six-d:6D-develop")`
-- document → `Skill("six-d:6D-document")`
-- debrief → `Skill("six-d:6D-debrief")`
+- discover → `Skill("dew:dew-discover")`
+- design → `Skill("dew:dew-design")`
+- demonstrate → `Skill("dew:dew-demonstrate")`
+- develop → `Skill("dew:dew-develop")`
+- document → `Skill("dew:dew-document")`
+- debrief → `Skill("dew:dew-debrief")`
 
 **If this is a revisit** (backtrack log is non-empty for this stage), prepend a brief summary of why we are back here before invoking the skill, so the stage skill has the backtrack context.
 
 ---
 
-### Step 4 — Complete Stage (triggered by `/6D done`)
+### Step 4 — Complete Stage (triggered by `/dew done`)
 
-When the user invokes `/6D done`:
+When the user invokes `/dew done`:
 
 1. **Write the stage artifact** by synthesizing the conversation:
-   - discover → write `docs/6D/01-discover.md`
-   - design → write `docs/6D/02-design.md`
+   - discover → write `docs/dew/01-discover.md`
+   - design → write `docs/dew/02-design.md`
    - demonstrate → finalize `design-verification/DESIGN_VERIFICATION.md` (test programs were written during the stage)
    - develop → no additional artifact; code is already in the repo
    - document → finalize the Hugo site files
-   - debrief → write `docs/6D/06-debrief.md`
+   - debrief → write `docs/dew/06-debrief.md`
 
-2. **Update `.claude/6D-state.md`**:
+2. **Update `.claude/dew-state.md`**:
    - Mark the completed stage with today's date
    - Advance `Active Stage` to the next stage (or `complete` if debrief is done)
    - Mark the artifact as complete in the Artifacts table
 
 3. **Git commit** (if in a git repo):
-   - Stage `.claude/6D-state.md` and any new/changed files in `docs/6D/` or `design-verification/`
-   - Message: `6D(<stage>): complete <stage-name> for <project-name>`
-   - Example: `6D(discover): complete discovery for retina-pipeline`
+   - Stage `.claude/dew-state.md` and any new/changed files in `docs/dew/` or `design-verification/`
+   - Message: `dew(<stage>): complete <stage-name> for <project-name>`
+   - Example: `dew(discover): complete discovery for retina-pipeline`
    - Do **not** push unless explicitly asked
 
 4. **Show a summary** and prompt for context reset:
    - What artifact was written
    - What stage is next and what it will focus on
    - Flag anything from the conversation that might warrant backtracking before proceeding
-   - Then say: **"Run `/clear` and then `/6D` to begin the next stage with a clean context."**
+   - Then say: **"Run `/clear` and then `/dew` to begin the next stage with a clean context."**
 
 ---
 
 ### Backtrack Protocol
 
-When the user invokes `/6D back <stage>`:
+When the user invokes `/dew back <stage>`:
 
 1. Ask for the reason if not provided: "What did you find that requires going back to [stage]?"
 
-2. Update `.claude/6D-state.md`:
+2. Update `.claude/dew-state.md`:
    - Add an entry to the Backtrack Log
    - Set `Active Stage` to the target stage
    - Mark all intermediate stages as `needs-revisit`
 
 3. Commit the state update:
-   - Message: `6D(backtrack): return to <stage> — <brief reason>`
+   - Message: `dew(backtrack): return to <stage> — <brief reason>`
 
 4. Enter the stage (Step 3) with the backtrack context loaded.
 
@@ -153,10 +153,10 @@ When the user invokes `/6D back <stage>`:
 
 ### Status Report
 
-When `/6D status` is invoked:
+When `/dew status` is invoked:
 
 ```
-6D: <project-name> (<type>)
+dew: <project-name> (<type>)
 ─────────────────────────────────────────
   [✓] Discover      completed <date>
   [✓] Design        completed <date>
@@ -167,8 +167,8 @@ When `/6D status` is invoked:
 
 Backtracks:  0
 Artifacts:
-  docs/6D/01-discover.md               ✓
-  docs/6D/02-design.md                 ✓
+  docs/dew/01-discover.md               ✓
+  docs/dew/02-design.md                 ✓
   design-verification/DESIGN_VERIFICATION.md   in progress
 ```
 
@@ -178,10 +178,10 @@ Then stop — do not invoke any stage skill.
 
 ## State File Format
 
-`.claude/6D-state.md`:
+`.claude/dew-state.md`:
 
 ```markdown
-# 6D Save State
+# dew Save State
 
 ## Project
 - **Name**: <project-name>
@@ -196,12 +196,12 @@ Then stop — do not invoke any stage skill.
 ## Artifacts
 | Artifact | Path | Status |
 |----------|------|--------|
-| Discover | docs/6D/01-discover.md | pending |
-| Design (IDD) | docs/6D/02-design.md | pending |
+| Discover | docs/dew/01-discover.md | pending |
+| Design (IDD) | docs/dew/02-design.md | pending |
 | Demonstrate | design-verification/DESIGN_VERIFICATION.md | pending |
 | Develop | (codebase) | pending |
 | Document | docs/ | pending |
-| Debrief | docs/6D/06-debrief.md | pending |
+| Debrief | docs/dew/06-debrief.md | pending |
 
 ## Stage Log
 | Stage | Started | Completed | Visits | Notes |
