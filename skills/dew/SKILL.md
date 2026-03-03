@@ -20,6 +20,8 @@ description: dew workflow orchestrator. Manages the six-stage development proces
 - `/dew` — continue from the current active stage
 - `/dew new` — start a new dew project
 - `/dew done` — complete the current stage: write artifact, update state, commit, then prompt for `/clear`
+- `/dew pause` — snapshot conversation context to `.dew/context.md`, commit, safe to quit
+- `/dew resume` — restore context from `.dew/context.md` and re-enter the active stage
 - `/dew status` — show current state without entering a stage
 - `/dew back <stage>` — backtrack to an earlier stage
 - `/dew-<stage-name>` — jump to a named stage (dew-discover / dew-design / dew-demonstrate / dew-develop / dew-document / dew-debrief)
@@ -48,6 +50,8 @@ Arguments provided: `$ARGUMENTS`
 |-----------|--------|
 | State is "none" **or** ARGUMENTS contains `new` | → **Initialize** a new project (Step 2) |
 | ARGUMENTS is `done` | → **Complete** the current stage (Step 4) |
+| ARGUMENTS is `pause` | → **Pause** the current stage (Pause Protocol) |
+| ARGUMENTS is `resume` | → **Resume** from a paused stage (Resume Protocol) |
 | ARGUMENTS is `status` | → **Report** current state and stop |
 | ARGUMENTS starts with `back` | → **Backtrack** to the specified stage |
 | ARGUMENTS matches a stage name | → **Jump** to that stage |
@@ -169,6 +173,55 @@ When the user invokes `/dew back <stage>`:
    - Message: `dew(backtrack): return to <stage> — <brief reason>`
 
 4. Enter the stage (Step 3) with the backtrack context loaded.
+
+---
+
+### Pause Protocol
+
+When the user invokes `/dew pause`:
+
+1. **Synthesize the conversation** into `.dew/context.md` with the following structure:
+
+```markdown
+# dew Context Snapshot
+
+**Stage**: <active stage>
+**Date**: <ISO date>
+
+## Where We Are
+<Which phase/step within the stage we reached. Be specific: e.g., "Phase 2 of Design — we agreed on the module layout and are mid-discussion on the data structure for the event queue.">
+
+## Decisions Made
+<Bulleted list of every decision or agreement reached during this session. Each item should be concrete enough to act on without re-discussion.>
+
+## Open Questions
+<Bulleted list of unresolved questions, disagreements, or threads that were in progress when we paused.>
+
+## Next Steps
+<What should happen when work resumes — the immediate next action or question to address.>
+```
+
+2. **Git commit** (if in a git repo):
+   - Stage `.dew/context.md`
+   - Message: `dew(pause): <stage> for <project-name>`
+
+3. **Tell the user**: "Context saved to `.dew/context.md`. It's safe to quit. Run `/dew resume` in a new session to pick up where we left off."
+
+---
+
+### Resume Protocol
+
+When the user invokes `/dew resume`:
+
+1. **Check for `.dew/context.md`**. If it does not exist, tell the user: "No paused context found. Run `/dew` to enter the current stage fresh." Then stop.
+
+2. **Read `.dew/context.md`** and present its contents to the user as a recap: "Here's where we left off:" followed by the snapshot.
+
+3. **Load the normal stage context** (same as Step 3 — read prerequisite artifacts for the active stage).
+
+4. **Invoke the stage skill**, prepending the context snapshot so the skill has full awareness of prior progress.
+
+5. **Delete `.dew/context.md`** after the stage skill is successfully invoked (the context is now live in the conversation). Do **not** commit the deletion — it will be cleaned up by the next `/dew done` or `/dew pause` commit.
 
 ---
 

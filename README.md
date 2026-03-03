@@ -87,6 +87,20 @@ Writes the stage artifact, commits it to git, and prompts you to `/clear` before
 /dew-debrief
 ```
 
+### Pause and resume mid-stage
+
+```
+/dew pause
+```
+
+Snapshots the conversation context (decisions, open questions, next steps) to `.dew/context.md` and commits. Safe to quit or restart Claude Code.
+
+```
+/dew resume
+```
+
+Restores the snapshot, loads stage artifacts, and re-enters the stage with full awareness of prior progress.
+
 ### Backtrack to an earlier stage
 
 ```
@@ -138,6 +152,7 @@ The workflow maintains all its data under `.dew/` in your project repository:
 ```
 .dew/
   state.md                — current cycle state (stage, artifacts, backtracks)
+  context.md              — pause/resume snapshot (present only when paused mid-stage)
   docs/                   — stage artifacts (discover, design, debrief documents)
   design-verification/    — demonstrate stage test programs and report
   archive/                — completed cycles, one subdirectory per project name
