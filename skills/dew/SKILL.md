@@ -9,6 +9,7 @@ description: dew workflow orchestrator. Manages the six-stage development proces
 
 | Stage | Plugin | Skill | Artifact |
 |-------|--------|-------|----------|
+| **Quick** | dew | `/dew quick` | `.dew/docs/quick-<slug>.md` |
 | **Discover** | dew | `/dew-discover` | `.dew/docs/01-discover.md` |
 | **Design** | dew | `/dew-design` | `.dew/docs/02-design.md` |
 | **Demonstrate** | dew | `/dew-demonstrate` | `.dew/design-verification/DESIGN_VERIFICATION.md` |
@@ -19,6 +20,7 @@ description: dew workflow orchestrator. Manages the six-stage development proces
 **Commands:**
 - `/dew` — continue from the current active stage
 - `/dew new` — start a new dew project
+- `/dew quick` — fast-lane for small changes (compressed single-session cycle)
 - `/dew done` — complete the current stage: write artifact, update state, commit, then prompt for `/clear`
 - `/dew pause` — snapshot conversation context to `.dew/context.md`, commit, safe to quit
 - `/dew resume` — restore context from `.dew/context.md` and re-enter the active stage
@@ -49,6 +51,7 @@ Arguments provided: `$ARGUMENTS`
 | Condition | Action |
 |-----------|--------|
 | State is "none" **or** ARGUMENTS contains `new` | → **Initialize** a new project (Step 2) |
+| ARGUMENTS starts with `quick` | → **Quick lane**: invoke `Skill("dew:dew-quick")` with any remaining arguments passed through. This is a self-contained cycle — it does not use state.md or interact with the stage machinery. |
 | ARGUMENTS is `done` | → **Complete** the current stage (Step 4) |
 | ARGUMENTS is `pause` | → **Pause** the current stage (Pause Protocol) |
 | ARGUMENTS is `resume` | → **Resume** from a paused stage (Resume Protocol) |
@@ -64,12 +67,13 @@ Arguments provided: `$ARGUMENTS`
 1. **Archive previous cycle** (if one exists):
    - Check whether `.dew/docs/` or `.dew/design-verification/` contain any files.
    - If they do, read `.dew/state.md` to get the previous project name.
-   - Run `mkdir -p .dew/archive/<previous-project-name>`.
+   - **Determine the next archive number**: List directories in `.dew/archive/`, find the highest `NNN` prefix (from `NNN-*` pattern), and increment by 1. If no archive exists yet, start at `001`. Zero-pad to three digits.
+   - Run `mkdir -p .dew/archive/<NNN>-<previous-project-name>`.
    - Move the artifacts into the archive:
-     - `mv .dew/docs .dew/archive/<previous-project-name>/docs`
-     - `mv .dew/design-verification .dew/archive/<previous-project-name>/design-verification` (if it exists)
-     - `mv .dew/state.md .dew/archive/<previous-project-name>/state.md`
-   - If in a git repo, commit: `dew(archive): archive <previous-project-name>`
+     - `mv .dew/docs .dew/archive/<NNN>-<previous-project-name>/docs`
+     - `mv .dew/design-verification .dew/archive/<NNN>-<previous-project-name>/design-verification` (if it exists)
+     - `mv .dew/state.md .dew/archive/<NNN>-<previous-project-name>/state.md`
+   - If in a git repo, commit: `dew(archive): archive <NNN>-<previous-project-name>`
 
 2. Ask the user:
    - "What are we building? Give it a short slug-friendly name (e.g., `retina-pipeline`, `auth-system`)."
@@ -141,13 +145,14 @@ When the user invokes `/dew done`:
 
 4. **If the completed stage is debrief** (cycle is now complete), archive the cycle:
    - Read `.dew/state.md` to get the project name.
-   - Run `mkdir -p .dew/archive/<project-name>`.
+   - **Determine the next archive number**: List directories in `.dew/archive/`, find the highest `NNN` prefix (from `NNN-*` pattern), and increment by 1. If no archive exists yet, start at `001`. Zero-pad to three digits.
+   - Run `mkdir -p .dew/archive/<NNN>-<project-name>`.
    - Move the artifacts into the archive:
-     - `mv .dew/docs .dew/archive/<project-name>/docs`
-     - `mv .dew/design-verification .dew/archive/<project-name>/design-verification` (if it exists)
-     - `mv .dew/state.md .dew/archive/<project-name>/state.md`
-   - Commit: `dew(archive): archive <project-name>`
-   - Tell the user: **"Cycle archived to `.dew/archive/<project-name>/`. Run `/dew new` to start a new cycle."**
+     - `mv .dew/docs .dew/archive/<NNN>-<project-name>/docs`
+     - `mv .dew/design-verification .dew/archive/<NNN>-<project-name>/design-verification` (if it exists)
+     - `mv .dew/state.md .dew/archive/<NNN>-<project-name>/state.md`
+   - Commit: `dew(archive): archive <NNN>-<project-name>`
+   - Tell the user: **"Cycle archived to `.dew/archive/<NNN>-<project-name>/`. Run `/dew new` to start a new cycle."**
    - Stop — do not prompt for `/clear` or next stage.
 
 5. **Show a summary** and prompt for context reset (all stages except debrief):
@@ -246,8 +251,8 @@ Artifacts:
   .dew/design-verification/DESIGN_VERIFICATION.md   in progress
 
 Archived cycles:
-  .dew/archive/retina-pipeline/
-  .dew/archive/auth-system/
+  .dew/archive/001-retina-pipeline/
+  .dew/archive/002-auth-system/
 ```
 
 If `.dew/archive/` exists, list its subdirectories under "Archived cycles". If no archive exists, omit that section.

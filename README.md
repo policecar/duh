@@ -13,6 +13,20 @@ Discover → Design → Demonstrate → Develop → Document → Debrief
 
 ---
 
+## Quick Mode
+
+For small changes (bug fixes, minor features, small refactors) that don't warrant the full six-stage cycle:
+
+```
+/dew quick
+```
+
+Runs a compressed Discover-Design-Develop cycle in a single session. Same engineering discipline — explicit assumptions, design alternatives, honest risk assessment — but without separate sessions, formal artifacts, or context resets. Produces a lightweight log at `.dew/docs/quick-<slug>.md` and one atomic commit.
+
+If the change turns out bigger than expected, the skill will recommend upgrading to a full `/dew new` cycle.
+
+---
+
 ## The Six Stages
 
 | # | Stage | What Happens | Artifact |
@@ -65,6 +79,12 @@ The orchestrator asks for a project name and type, creates the state file, and d
 
 ```
 /dew
+```
+
+### Quick change (compressed single-session cycle)
+
+```
+/dew quick
 ```
 
 ### Check current status
@@ -139,6 +159,7 @@ Records the reason in the state file and reloads that stage's context.
   plugin.json       — plugin manifest (name, version, description)
 skills/
   dew/              — orchestrator: state, context loading, stage transitions
+  dew-quick/        — compressed single-session cycle for small changes
   dew-discover/     — domain exploration and planning
   dew-design/       — hardware-aware implementation design
   dew-demonstrate/  — empirical design validation
@@ -160,14 +181,14 @@ The workflow maintains all its data under `.dew/` in your project repository:
   context.md              — pause/resume snapshot (present only when paused mid-stage)
   docs/                   — stage artifacts (discover, design, debrief documents)
   design-verification/    — demonstrate stage test programs and report
-  archive/                — completed cycles, one subdirectory per project name
-    retina-pipeline/
+  archive/                — completed cycles, numbered sequentially
+    001-retina-pipeline/
       state.md
       docs/
       design-verification/
 ```
 
-The state file is committed to git at each stage transition. When a cycle completes (debrief done) or a new cycle starts, the current artifacts are moved to `.dew/archive/<project-name>/`, preserving the full history.
+The state file is committed to git at each stage transition. When a cycle completes (debrief done) or a new cycle starts, the current artifacts are moved to `.dew/archive/<NNN>-<project-name>/` (sequentially numbered), preserving the full history.
 
 ---
 
