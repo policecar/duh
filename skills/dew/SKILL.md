@@ -95,7 +95,7 @@ Read the `Active Stage` from the save state. Load context for the stage (read an
 - **discover**: No prior artifacts. If revisit, read `.dew/docs/01-discover.md` and summarize what changed.
 - **design**: Read `.dew/docs/01-discover.md` and present its contents to establish context before invoking the skill.
 - **demonstrate**: Read `.dew/docs/02-design.md` and present its contents before invoking the skill.
-- **develop**: Read `.dew/docs/02-design.md` and `.dew/design-verification/DESIGN_VERIFICATION.md` and present both before invoking the skill.
+- **develop**: Read `.dew/docs/02-design.md` and `.dew/design-verification/DESIGN_VERIFICATION.md`. Then perform a **scope coverage check**: read the Must-Have and Nice-to-Have lists from `.dew/docs/01-discover.md`, compare them against the IDD's implementation steps, and if any items lack coverage, present the gaps to the user before invoking the skill. Do not load the full Discover document into context.
 - **document**: Read `.dew/docs/01-discover.md`, `.dew/docs/02-design.md`, and `.dew/design-verification/DESIGN_VERIFICATION.md` and present all three before invoking the skill.
 - **debrief**: Read `.dew/state.md` (full contents including backtrack log) and present it before invoking the skill.
 
@@ -253,6 +253,12 @@ Archived cycles:
 If `.dew/archive/` exists, list its subdirectories under "Archived cycles". If no archive exists, omit that section.
 
 Then stop — do not invoke any stage skill.
+
+---
+
+## Open Questions
+
+- Audit/review tasks (e.g., "review all existing X against current docs") have no natural home in the construction-oriented stage flow. They don't produce a "design" artifact, don't have testable "assumptions" for Demonstrate, and compete with concrete implementation steps in Develop. How should mixed-type scope (construction + audit) be handled — split into separate mini-cycles, or adapt stages to accommodate both?
 
 ---
 

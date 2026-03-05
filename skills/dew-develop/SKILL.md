@@ -31,6 +31,7 @@ Before writing any implementation code, define and present the concrete structur
 - **Control flow overview**: A clear, linear description of how data and control move through the system — from entry point to exit point. Use numbered steps or a simple pseudocode outline if helpful.
 - **Module boundaries and interfaces**: Where the boundaries are, what crosses them, and how coupling is minimized.
 - **How existing tests map to the implementation**: Explicitly connect each test or test group from the Design Verification Document to the parts of your implementation they exercise.
+- **Scope coverage check**: Cross-reference your implementation plan against Discover's Must-Have and Nice-to-Have lists. Confirm every item maps to at least one implementation step. Flag any gaps before proceeding.
 
 Present this structure in a format that is easy to read and verify — use headers, bullet points, code blocks for signatures, and short prose for narrative flow. The goal is that a reader can understand the entire shape of the implementation without seeing any implementation code.
 
@@ -93,3 +94,4 @@ When the summary is complete, the user will invoke `/dew done` to trigger stage 
 - **Command presentation**: When showing any command to the user, always use the short form without the `dew:` namespace prefix (e.g., `/dew done`, NEVER(!) `/dew:dew done`). The namespace prefix is an internal Claude Code routing detail and must not be shown to users.
 
 When development is complete and reviewed with the user, they will invoke `/dew done` to trigger stage transition.
+
