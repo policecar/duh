@@ -22,6 +22,8 @@ If any of these inputs are missing or incomplete, say so clearly and ask for the
 
 Before writing any implementation code, define and present the concrete structure of the implementation.
 
+**Before defining the structure**, read the files you will modify and assess their current health. Flag any concerns — excessive file length, code duplication, naming inconsistencies, structural debt — to the user before proceeding. If restructuring is warranted, include it in the plan rather than waiting for the user to notice.
+
 **What to define and present:**
 - **File and module layout**: Every file you will create or modify, with a one-line description of its responsibility.
 - **Key data structures**: The types, structs, enums, or data layouts you will define, with their fields and purpose.
@@ -56,6 +58,8 @@ Once the structure is approved, execute the implementation faithfully and with c
 - **Loose coupling**: Respect module boundaries. Keep interfaces lightweight. Avoid reaching across layers.
 - **Assumptions as assertions**: Where you have made assumptions about parameter ranges, data validity, or preconditions, encode them as assertions or explicit checks in the code. Make the code self-documenting about its own assumptions.
 - **No premature optimization**: Write correct code first. Only optimize if you have identified a concrete performance concern with measurable impact.
+- **Input completeness**: When implementing any component that processes a collection (log entries, turns, messages, records), process ALL items. Never silently truncate, sample, or skip input data. If processing everything is impractical (cost, latency, context limits), stop and discuss the trade-off with the user before implementing a partial approach. A component that silently processes partial data is worse than one that fails loudly — it creates false confidence.
+- **Adversarial self-check**: Before suggesting an implementation approach, mentally test it against at least one adversarial case. State the test explicitly: "I considered X but it would fail for Y, so instead..." Do not propose approaches you haven't stress-tested.
 - **Test alignment**: Ensure your implementation satisfies the contracts defined by the existing test implementations. Do not break the test interfaces.
 - **Incremental validation**: If the implementation is large, implement and validate in logical sub-steps. Do not write everything and then test.
 
