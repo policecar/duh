@@ -1,11 +1,11 @@
-# dew
+# duh
 
 A deliberate engineering workflow for Claude Code.
 
 - Inspired by [Get Shit Done](https://github.com/gsd-build/get-shit-done/)
 - Derived from [6D-plugin](https://github.com/jkerdels/6D-plugin) by jkerdels
 
-**dew** is a Claude Code plugin implementing a rigorous, six-stage software development process. Each stage is an interactive conversation with a specialized AI assistant, producing a concrete artifact that feeds the next stage. The workflow enforces engineering discipline: explicit assumptions, measurable goals, empirical validation before implementation, and structured retrospectives.
+**duh** is a Claude Code plugin implementing a rigorous, six-stage software development process. Each stage is an interactive conversation with a specialized AI assistant, producing a concrete artifact that feeds the next stage. The workflow enforces engineering discipline: explicit assumptions, measurable goals, empirical validation before implementation, and structured retrospectives.
 
 ```
 Discover → Design → Demonstrate → Develop → Document → Debrief
@@ -18,12 +18,12 @@ Discover → Design → Demonstrate → Develop → Document → Debrief
 For small changes (bug fixes, minor features, small refactors) that don't warrant the full six-stage cycle:
 
 ```
-/dew quick
+/duh quick
 ```
 
-Runs a compressed Discover-Design-Develop cycle in a single session. Same engineering discipline — explicit assumptions, design alternatives, honest risk assessment — but without separate sessions, formal artifacts, or context resets. Produces a lightweight log at `.dew/docs/quick-<slug>.md` and one atomic commit.
+Runs a compressed Discover-Design-Develop cycle in a single session. Same engineering discipline — explicit assumptions, design alternatives, honest risk assessment — but without separate sessions, formal artifacts, or context resets. Produces a lightweight log at `.duh/docs/quick-<slug>.md` and one atomic commit.
 
-If the change turns out bigger than expected, the skill will recommend upgrading to a full `/dew new` cycle.
+If the change turns out bigger than expected, the skill will recommend upgrading to a full `/duh new` cycle.
 
 ---
 
@@ -31,12 +31,12 @@ If the change turns out bigger than expected, the skill will recommend upgrading
 
 | # | Stage | What Happens | Artifact |
 |---|-------|-------------|----------|
-| 1 | **Discover** | Deep problem domain exploration. Surfaces assumptions, defines measurable success criteria, maps constraints and stakeholders. No implementation talk. | `.dew/docs/01-discover.md` |
-| 2 | **Design** | Hardware-aware implementation design. Data layouts, compute kernels, module structure — driven by the hardware's capabilities, not the problem's semantics. | `.dew/docs/02-design.md` |
-| 3 | **Demonstrate** | Empirical validation of critical design assumptions. Minimal isolated test programs, measured against theoretical hardware limits. Failures caught here, not in production. | `.dew/design-verification/DESIGN_VERIFICATION.md` |
+| 1 | **Discover** | Deep problem domain exploration. Surfaces assumptions, defines measurable success criteria, maps constraints and stakeholders. No implementation talk. | `.duh/docs/01-discover.md` |
+| 2 | **Design** | Hardware-aware implementation design. Data layouts, compute kernels, module structure — driven by the hardware's capabilities, not the problem's semantics. | `.duh/docs/02-design.md` |
+| 3 | **Demonstrate** | Empirical validation of critical design assumptions. Minimal isolated test programs, measured against theoretical hardware limits. Failures caught here, not in production. | `.duh/design-verification/DESIGN_VERIFICATION.md` |
 | 4 | **Develop** | Production code implementation. Structure defined and agreed before a single line is written. Incremental validation throughout. | (codebase) |
 | 5 | **Document** | Developer-facing Hugo documentation site. Synthesizes all upstream artifacts into architecture docs, design decisions, internals, and codebase map. | `docs/` Hugo site |
-| 6 | **Debrief** | Structured retrospective. Root-cause analysis of what worked and what didn't, with findings written back into the skill configurations for the next cycle. | `.dew/docs/06-debrief.md` |
+| 6 | **Debrief** | Structured retrospective. Root-cause analysis of what worked and what didn't, with findings written back into the skill configurations for the next cycle. | `.duh/docs/06-debrief.md` |
 
 ---
 
@@ -49,8 +49,8 @@ If the change turns out bigger than expected, the skill will recommend upgrading
 ### Install from GitHub
 
 ```
-/plugin marketplace add policecar/dew
-/plugin install dew@policecar
+/plugin marketplace add policecar/duh
+/plugin install duh@policecar
 
 restart claude
 ```
@@ -58,19 +58,19 @@ restart claude
 ### Test locally (without installing)
 
 ```bash
-claude --plugin-dir ./path/to/dew
+claude --plugin-dir ./path/to/duh
 ```
 
 ---
 
 ## Usage
 
-All commands can be prefixed with the namespace `/dew:`, but the search in claude code omits this.
+All commands can be prefixed with the namespace `/duh:`, but the search in claude code omits this.
 
 ### Start a new project
 
 ```
-/dew new
+/duh new
 ```
 
 The orchestrator asks for a project name and type, creates the state file, and drops you into the **Discover** stage.
@@ -78,25 +78,25 @@ The orchestrator asks for a project name and type, creates the state file, and d
 ### Continue from where you left off
 
 ```
-/dew
+/duh
 ```
 
 ### Quick change (compressed single-session cycle)
 
 ```
-/dew quick
+/duh quick
 ```
 
 ### Check current status
 
 ```
-/dew status
+/duh status
 ```
 
 ### Complete the current stage and advance
 
 ```
-/dew done
+/duh done
 ```
 
 Writes the stage artifact, commits it to git, and prompts you to `/clear` before the next stage (each stage runs with a clean context window).
@@ -104,24 +104,24 @@ Writes the stage artifact, commits it to git, and prompts you to `/clear` before
 ### Jump directly to a stage
 
 ```
-/dew-discover
-/dew-design
-/dew-demonstrate
-/dew-develop
-/dew-document
-/dew-debrief
+/duh-discover
+/duh-design
+/duh-demonstrate
+/duh-develop
+/duh-document
+/duh-debrief
 ```
 
 ### Pause and resume mid-stage
 
 ```
-/dew pause
+/duh pause
 ```
 
-Snapshots the conversation context (decisions, open questions, next steps) to `.dew/context.md` and commits. Safe to quit or restart Claude Code.
+Snapshots the conversation context (decisions, open questions, next steps) to `.duh/context.md` and commits. Safe to quit or restart Claude Code.
 
 ```
-/dew resume
+/duh resume
 ```
 
 Restores the snapshot, loads stage artifacts, and re-enters the stage with full awareness of prior progress.
@@ -129,7 +129,7 @@ Restores the snapshot, loads stage artifacts, and re-enters the stage with full 
 ### Backtrack to an earlier stage
 
 ```
-/dew back design
+/duh back design
 ```
 
 Records the reason in the state file and reloads that stage's context.
@@ -158,14 +158,14 @@ Records the reason in the state file and reloads that stage's context.
 .claude-plugin/
   plugin.json       — plugin manifest (name, version, description)
 skills/
-  dew/              — orchestrator: state, context loading, stage transitions
-  dew-quick/        — compressed single-session cycle for small changes
-  dew-discover/     — domain exploration and planning
-  dew-design/       — hardware-aware implementation design
-  dew-demonstrate/  — empirical design validation
-  dew-develop/      — production code implementation
-  dew-document/     — Hugo documentation site generator
-  dew-debrief/      — retrospective facilitator
+  duh/              — orchestrator: state, context loading, stage transitions
+  duh-quick/        — compressed single-session cycle for small changes
+  duh-discover/     — domain exploration and planning
+  duh-design/       — hardware-aware implementation design
+  duh-demonstrate/  — empirical design validation
+  duh-develop/      — production code implementation
+  duh-document/     — Hugo documentation site generator
+  duh-debrief/      — retrospective facilitator
 README.md
 ```
 
@@ -173,10 +173,10 @@ README.md
 
 ## State and Artifacts
 
-The workflow maintains all its data under `.dew/` in your project repository:
+The workflow maintains all its data under `.duh/` in your project repository:
 
 ```
-.dew/
+.duh/
   state.md                — current cycle state (stage, artifacts, backtracks)
   context.md              — pause/resume snapshot (present only when paused mid-stage)
   docs/                   — stage artifacts (discover, design, debrief documents)
@@ -188,7 +188,7 @@ The workflow maintains all its data under `.dew/` in your project repository:
       design-verification/
 ```
 
-The state file is committed to git at each stage transition. When a cycle completes (debrief done) or a new cycle starts, the current artifacts are moved to `.dew/archive/<NNN>-<project-name>/` (sequentially numbered), preserving the full history.
+The state file is committed to git at each stage transition. When a cycle completes (debrief done) or a new cycle starts, the current artifacts are moved to `.duh/archive/<NNN>-<project-name>/` (sequentially numbered), preserving the full history.
 
 ---
 

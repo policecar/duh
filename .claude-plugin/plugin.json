@@ -1,11 +1,11 @@
 {
-  "name": "dew",
+  "name": "duh",
   "description": "A structured six-stage engineering workflow: Discover → Design → Demonstrate → Develop → Document → Debrief",
   "version": "1.4.0",
   "author": {
     "name": "policecar"
   },
-  "homepage": "https://github.com/policecar/dew",
-  "repository": "https://github.com/policecar/dew",
+  "homepage": "https://github.com/policecar/duh",
+  "repository": "https://github.com/policecar/duh",
   "license": "MIT"
 }
